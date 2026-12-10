@@ -85,6 +85,25 @@ export class EditTrip implements OnInit {
     }
   }
 
+ public onDelete(): void {
+  const tripCode = localStorage.getItem('tripCode');
+  if (!tripCode) {
+    alert("Something went wrong, couldn't find tripCode to delete!");
+    return;
+  }
+
+  this.tripDataService.deleteTrip(tripCode)
+    .subscribe({
+      next: (value: any) => {
+        console.log('Trip deleted:', tripCode);
+        this.router.navigate(['']);
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+      }
+    });
+} 
+
   // get the form short name to access the form fields
   get f() { return this.editForm.controls; }
 }
