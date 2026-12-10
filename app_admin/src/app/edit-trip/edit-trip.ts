@@ -53,12 +53,19 @@ export class EditTrip implements OnInit {
       .subscribe({
         next: (value: any) => {
           this.trip = value;
-          // Populate our record into the form
-          this.editForm.patchValue(value[0]);
-          if (!value) {
-            this.message = 'No Trip Retrieved!';
-          } else {
+          if (value && value[0]) {
+            const tripData = value[0];
+            const formattedStart = tripData.start
+              ? new Date(tripData.start).toISOString().split('T')[0]
+              : '';
+
+            this.editForm.patchValue({
+              ...tripData,
+              start: formattedStart
+            });
             this.message = 'Trip: ' + tripCode + ' retrieved';
+          } else {
+            this.message = 'No Trip Retrieved!';
           }
           console.log(this.message);
           this.cdr.detectChanges();
@@ -85,24 +92,24 @@ export class EditTrip implements OnInit {
     }
   }
 
- public onDelete(): void {
-  const tripCode = localStorage.getItem('tripCode');
-  if (!tripCode) {
-    alert("Something went wrong, couldn't find tripCode to delete!");
-    return;
-  }
+  public onDelete(): void {
+    const tripCode = localStorage.getItem('tripCode');
+    if (!tripCode) {
+      alert("Something went wrong, couldn't find tripCode to delete!");
+      return;
+    }
 
-  this.tripDataService.deleteTrip(tripCode)
-    .subscribe({
-      next: (value: any) => {
-        console.log('Trip deleted:', tripCode);
-        this.router.navigate(['']);
-      },
-      error: (error: any) => {
-        console.log('Error: ' + error);
-      }
-    });
-} 
+    this.tripDataService.deleteTrip(tripCode)
+      .subscribe({
+        next: (value: any) => {
+          console.log('Trip deleted:', tripCode);
+          this.router.navigate(['']);
+        },
+        error: (error: any) => {
+          console.log('Error: ' + error);
+        }
+      });
+  }
 
   // get the form short name to access the form fields
   get f() { return this.editForm.controls; }
