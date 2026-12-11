@@ -334,6 +334,9 @@ hr {
 	float: right;
 	border: 1px solid #2c9688;
 	margin-left: 15px;
+	width: 300px;
+	max-width: 100%;
+	height: auto;
 }
 /** News **/
 #news {
